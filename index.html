@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매뉴얼과 문서화 포트폴리오</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{
+  --surface:#FEF7FF; --sc-low:#F7F2FA; --sc:#F3EDF7; --on-surface:#1D1B20; --osv:#49454F;
+  --outline-v:#CAC4D0; --primary:#6750A4; --on-primary:#FFFFFF;
+  --pc:#EADDFF; --on-pc:#21005D; --sec-c:#E8DEF8; --on-sec-c:#1D192B;
+  --ease:cubic-bezier(.2,0,0,1); --chip-hover:#D0BCFF; --dialog:#ECE6F0;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{
+  --surface:#141218; --sc-low:#1D1B20; --sc:#211F26; --on-surface:#FFFFFF; --osv:#E6E0E9;
+  --outline-v:#938F99; --primary:#D0BCFF; --on-primary:#381E72;
+  --pc:#4F378B; --on-pc:#F5EEFF; --sec-c:#4A4458; --on-sec-c:#F0E8FF;
+  --chip-hover:#5E4F7A; --dialog:#2B2930; color-scheme:dark;
+}
+.outlined[aria-pressed="true"]{background:var(--pc); color:var(--on-pc)}
+#theme{margin-bottom:6px}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--surface); color:var(--on-surface); font:400 15px/1.55 Roboto,"Noto Sans KR",system-ui,sans-serif}
+svg.ic{width:24px; height:24px; fill:currentColor; flex:none}
+.shell{display:grid; grid-template-columns:280px minmax(0,1fr); min-height:100vh}
+.drawer{position:sticky; top:0; height:100vh; padding:20px 12px; display:flex; flex-direction:column; gap:4px; background:var(--sc-low); border-right:1px solid var(--outline-v)}
+.brand{padding:8px 16px 20px; font-size:22px; font-weight:700; color:var(--primary)}
+.brand small{display:block; font-size:13px; font-weight:400; color:var(--osv)}
+.drawer a{display:flex; align-items:center; gap:12px; height:56px; padding:0 16px; border-radius:28px; color:var(--osv); font-weight:500; text-decoration:none}
+.drawer a:hover{background:var(--sec-c)}
+.drawer a[aria-current="true"]{background:var(--sec-c); color:var(--on-sec-c)}
+.drawer .spacer{flex:1}
+:focus-visible{outline:3px solid var(--primary); outline-offset:2px}
+.outlined{display:flex; align-items:center; justify-content:center; height:40px; border:1px solid var(--primary); border-radius:20px; background:transparent; color:var(--primary); font:500 14px/1 Roboto,"Noto Sans KR",sans-serif; cursor:pointer; padding:0 16px}
+.outlined:hover{background:var(--pc)}
+main{padding:28px 32px 32px; max-width:1160px; width:100%}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:20px 28px; background:var(--pc); color:var(--on-pc); border-radius:28px; padding:28px 32px}
+.eyebrow{display:flex; align-items:center; gap:8px; font-weight:500; margin:0 0 6px}
+h1{font-size:clamp(26px,2.6vw,36px); line-height:1.25; margin:0 0 12px; font-weight:700}
+.lead{margin:0 0 16px; max-width:36em}
+.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.chips a,.chips button{display:block; background:var(--sec-c); color:var(--on-sec-c); border:1px solid var(--primary); border-radius:8px; padding:8px 16px; font:500 13px/1.4 Roboto,"Noto Sans KR",sans-serif; text-decoration:none; cursor:pointer}
+.chips a:hover,.chips button:hover{background:var(--chip-hover)}
+dialog{border:0; padding:0; border-radius:28px; background:var(--dialog); color:var(--on-surface); width:min(560px,calc(100vw - 32px)); max-height:calc(100vh - 64px); overflow:auto}
+dialog::backdrop{background:rgba(29,27,32,.4)}
+.dlg-body{padding:24px}
+.dlg-body h2{margin:0 0 12px}
+.dlg-actions{display:flex; justify-content:flex-end; margin-top:20px}
+.jobs{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.jobs li{background:var(--surface); border:1px solid var(--outline-v); border-radius:16px; padding:14px 18px}
+.jobs h3{margin:0 0 4px; font-size:16px; font-weight:700; color:var(--primary)}
+.jobs p{margin:0}
+.principles{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; grid-column:1/-1}
+.photo{width:150px; aspect-ratio:3/4; justify-self:end; align-self:start; display:grid; place-content:center; justify-items:center; gap:8px; border:2px dashed var(--primary); border-radius:20px; background:var(--surface); color:var(--osv); font-weight:500; text-align:center}
+.photo .ic{width:40px; height:40px; color:var(--primary)}
+@media (max-width:900px){.principles{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start}}
+.principles li{display:flex; gap:12px; align-items:center; background:var(--surface); border-radius:16px; padding:12px 16px; font-weight:500}
+.principles li::before{content:"✓"; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--primary); color:var(--on-primary); font-size:14px; flex:none}
+h2{font-size:22px; font-weight:500; margin:24px 0 12px}
+.cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:16px; row-gap:0; align-items:stretch}
+.cards .card{display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:0}
+.card{background:var(--sc); border:1px solid var(--outline-v); border-radius:20px; overflow:hidden}
+.card h3{margin:0; font-size:17px; font-weight:700}
+.card h3 button{all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 16px 8px 20px; cursor:pointer}
+.card h3 button:focus-visible{outline:3px solid var(--primary); outline-offset:-3px}
+.card h3 .ic{color:var(--primary); transition:transform .3s var(--ease)}
+.card [aria-expanded="true"] .ic{transform:rotate(45deg)}
+.ev{margin:0; padding:0 20px 16px; color:var(--osv)}
+.ev b{color:var(--primary); margin-right:6px}
+.panel{padding:12px 20px 18px; border-top:1px solid var(--outline-v); background:var(--surface)}
+.panel dl{margin:0; display:grid; grid-template-columns:3em minmax(0,1fr); gap:8px 12px}
+.panel dt{color:var(--primary); font-weight:700}
+.panel dd{margin:0}
+.table-wrap{max-width:100%; overflow-x:auto}
+.table-wrap table{width:100%; border-collapse:collapse; min-width:560px}
+.table-wrap th,.table-wrap td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--outline-v); vertical-align:top}
+.table-wrap th{color:var(--primary); font-weight:700}
+.career{margin-top:0}
+.mini{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.mini article{background:var(--sc); border:1px solid var(--outline-v); border-radius:16px; padding:16px 18px}
+.mini h4{margin:0 0 6px; font-size:16px; font-weight:700; color:var(--primary)}
+.mini p{margin:0}
+@media (max-width:900px){.mini{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:1180px){.cards{grid-template-columns:minmax(0,1fr); row-gap:16px}.cards .card{display:block; grid-row:auto}}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .drawer{position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; border-right:0; border-bottom:1px solid var(--outline-v)}
+  .brand{padding:0 12px}.brand small{display:none}.drawer .spacer{display:none}
+  main{padding:20px 16px}.hero{grid-template-columns:minmax(0,1fr); padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M11 17H13V13H17V11H13V7H11V11H7V13H11V17ZM12 22C10.6167 22 9.31667 21.7417 8.1 21.225C6.88333 20.6917 5.825 19.975 4.925 19.075C4.025 18.175 3.30833 17.1167 2.775 15.9C2.25833 14.6833 2 13.3833 2 12C2 10.6167 2.25833 9.31667 2.775 8.1C3.30833 6.88333 4.025 5.825 4.925 4.925C5.825 4.025 6.88333 3.31667 8.1 2.8C9.31667 2.26667 10.6167 2 12 2C13.3833 2 14.6833 2.26667 15.9 2.8C17.1167 3.31667 18.175 4.025 19.075 4.925C19.975 5.825 20.6833 6.88333 21.2 8.1C21.7333 9.31667 22 10.6167 22 12C22 13.3833 21.7333 14.6833 21.2 15.9C20.6833 17.1167 19.975 18.175 19.075 19.075C18.175 19.975 17.1167 20.6917 15.9 21.225C14.6833 21.7417 13.3833 22 12 22ZM12 20C14.2333 20 16.125 19.225 17.675 17.675C19.225 16.125 20 14.2333 20 12C20 9.76667 19.225 7.875 17.675 6.325C16.125 4.775 14.2333 4 12 4C9.76667 4 7.875 4.775 6.325 6.325C4.775 7.875 4 9.76667 4 12C4 14.2333 4.775 16.125 6.325 17.675C7.875 19.225 9.76667 20 12 20Z"/></symbol>
+  <symbol id="i-mood" viewBox="0 0 24 24"><path d="M15.5 11C15.9167 11 16.2708 10.8542 16.5625 10.5625C16.8542 10.2708 17 9.91667 17 9.5C17 9.08333 16.8542 8.72917 16.5625 8.4375C16.2708 8.14583 15.9167 8 15.5 8C15.0833 8 14.7292 8.14583 14.4375 8.4375C14.1458 8.72917 14 9.08333 14 9.5C14 9.91667 14.1458 10.2708 14.4375 10.5625C14.7292 10.8542 15.0833 11 15.5 11ZM8.5 11C8.91667 11 9.27083 10.8542 9.5625 10.5625C9.85417 10.2708 10 9.91667 10 9.5C10 9.08333 9.85417 8.72917 9.5625 8.4375C9.27083 8.14583 8.91667 8 8.5 8C8.08333 8 7.72917 8.14583 7.4375 8.4375C7.14583 8.72917 7 9.08333 7 9.5C7 9.91667 7.14583 10.2708 7.4375 10.5625C7.72917 10.8542 8.08333 11 8.5 11ZM12 17.5C13.1333 17.5 14.1625 17.1792 15.0875 16.5375C16.0125 15.8958 16.6833 15.05 17.1 14H6.9C7.31667 15.05 7.9875 15.8958 8.9125 16.5375C9.8375 17.1792 10.8667 17.5 12 17.5ZM12 22C10.6167 22 9.31667 21.7375 8.1 21.2125C6.88333 20.6875 5.825 19.975 4.925 19.075C4.025 18.175 3.3125 17.1167 2.7875 15.9C2.2625 14.6833 2 13.3833 2 12C2 10.6167 2.2625 9.31667 2.7875 8.1C3.3125 6.88333 4.025 5.825 4.925 4.925C5.825 4.025 6.88333 3.3125 8.1 2.7875C9.31667 2.2625 10.6167 2 12 2C13.3833 2 14.6833 2.2625 15.9 2.7875C17.1167 3.3125 18.175 4.025 19.075 4.925C19.975 5.825 20.6875 6.88333 21.2125 8.1C21.7375 9.31667 22 10.6167 22 12C22 13.3833 21.7375 14.6833 21.2125 15.9C20.6875 17.1167 19.975 18.175 19.075 19.075C18.175 19.975 17.1167 20.6875 15.9 21.2125C14.6833 21.7375 13.3833 22 12 22ZM12 20C14.2333 20 16.125 19.225 17.675 17.675C19.225 16.125 20 14.2333 20 12C20 9.76667 19.225 7.875 17.675 6.325C16.125 4.775 14.2333 4 12 4C9.76667 4 7.875 4.775 6.325 6.325C4.775 7.875 4 9.76667 4 12C4 14.2333 4.775 16.125 6.325 17.675C7.875 19.225 9.76667 20 12 20Z"/></symbol>
+</svg>
+<div class="shell">
+  <nav class="drawer" aria-label="페이지 이동">
+    <div class="brand">Manual Note<small>문서화 포트폴리오</small></div>
+    <a href="#intro" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#i-mood"/></svg>소개</a>
+    <a href="#proof"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg>활동과 근거</a>
+    <a href="#career"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg>경력</a>
+    <a href="#learning"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg>배워온 과정</a>
+    <div class="spacer"></div>
+    <button class="outlined" id="theme" type="button" aria-pressed="false">다크모드</button>
+    <button class="outlined" id="expand-all" type="button">모두 펼치기</button>
+  </nav>
+  <main>
+    <section id="intro" class="hero" aria-label="소개">
+      <div>
+        <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-mood"/></svg>서버 보안 팀에 드리는 소개</p>
+        <h1>읽는 사람이 막히지 않는 매뉴얼을 만듭니다</h1>
+        <p class="lead">순서만 적는 문서가 아니라, 중간에 오류가 났을 때의 이유와 대처까지 담아 누가 읽어도 납득하게 만드는 문서화 담당자입니다.</p>
+        <ul class="chips" aria-label="바로가기"><li><a href="https://github.com/sunfloweroct6-stack?tab=projects" target="_blank" rel="noopener noreferrer" aria-label="포트폴리오, 새 탭에서 열림">포트폴리오</a></li><li><a href="https://app.notion.com/p/41e1b33c123a80b1866ad66ba757bdd3?v=41e1b33c123a80f3b322000c6c54f91f" target="_blank" rel="noopener noreferrer" aria-label="노션 필기, 새 탭에서 열림">노션 필기</a></li><li><button type="button" id="social-open" aria-haspopup="dialog">사회 활동</button></li></ul>
+      </div>
+      <div class="photo" role="img" aria-label="프로필 사진 자리 (준비 중)"><svg class="ic" aria-hidden="true"><use href="#i-mood"/></svg><span aria-hidden="true">사진 자리</span></div>
+      <ul class="principles" aria-label="문서화 원칙">
+        <li>읽는 사람 기준으로 씁니다</li>
+        <li>오류의 이유와 대처까지 적습니다</li>
+        <li>한 페이지에 간결하게 담습니다</li>
+      </ul>
+    </section>
+    <section id="proof" aria-labelledby="proof-h">
+      <h2 id="proof-h">활동과 근거</h2>
+      <div class="cards">
+        <article class="card">
+          <h3><button type="button" id="b1" aria-expanded="true" aria-controls="p1">문서화를 잘한다<svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button></h3>
+          <p class="ev"><b>근거</b>출장 증빙 영수증 매뉴얼 (오류 이유·대처 항목 포함)</p>
+          <div class="panel" id="p1" role="region" aria-labelledby="b1">
+            <dl><dt>상황</dt><dd>첫 사회생활인 IT 스타트업에서 모든 매뉴얼을 맡았습니다.</dd>
+            <dt>행동</dt><dd>순서와 진행도뿐 아니라 오류가 났을 때의 이유와 대처법까지 함께 적었습니다.</dd>
+            <dt>결과</dt><dd>출장 지출의 누락이 크게 줄었습니다.</dd></dl>
+          </div>
+        </article>
+        <article class="card">
+          <h3><button type="button" id="b2" aria-expanded="true" aria-controls="p2">꼼꼼하다<svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button></h3>
+          <p class="ev"><b>근거</b>한 페이지로 정리한 기획안 서류와 검토 평가</p>
+          <div class="panel" id="p2" role="region" aria-labelledby="b2">
+            <dl><dt>상황</dt><dd>기획안을 보조하며 글자 크기, 여백, 자간, 구성을 검수해야 했습니다.</dd>
+            <dt>행동</dt><dd>서류가 한 페이지에 간결하게 들어오도록 다시 구성했습니다.</dd>
+            <dt>결과</dt><dd>깔끔한 서류라는 긍정적인 검토 평가를 받았습니다.</dd></dl>
+          </div>
+        </article>
+        <article class="card">
+          <h3><button type="button" id="b3" aria-expanded="true" aria-controls="p3">동료와 소통이 원활하다<svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button></h3>
+          <p class="ev"><b>근거</b>동료 의견을 모은 개선점 정리 문서</p>
+          <div class="panel" id="p3" role="region" aria-labelledby="b3">
+            <dl><dt>상황</dt><dd>동료들이 편하게 고민과 불편, 개선점을 털어놓는 일이 많았습니다.</dd>
+            <dt>행동</dt><dd>회사의 개선점을 모아 정리했습니다.</dd>
+            <dt>결과</dt><dd>그 의견을 근거로 사무실 이전 후보지를 골랐습니다.</dd></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="career" aria-labelledby="career-h">
+      <h2 id="career-h">경력</h2>
+      <article class="card career">
+        <h3><button type="button" id="b4" aria-expanded="true" aria-controls="p4">경력 사항<svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button></h3>
+        <div class="panel" id="p4" role="region" aria-labelledby="b4">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="경력 표">
+            <table>
+              <thead><tr><th scope="col">기업형태</th><th scope="col">맡은 업무</th><th scope="col">근무기간</th></tr></thead>
+              <tbody>
+                <tr><td>IT 스타트업</td><td>경영지원 업무, 회계 업무, 기획안 보조, 문서화, 사무실 총무, 정부사업 탐색</td><td>2020년 9월 ~ 2023년 9월</td></tr>
+                <tr><td>교육출판 중견기업</td><td>데이터 라벨링, 데이터 분석 업무, 물류 업무, 경영지원 업무, 회사 비품 관리</td><td>2023년 12월 ~ 2024년 7월</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="learning" aria-labelledby="learning-h">
+      <h2 id="learning-h">배워온 과정</h2>
+      <article class="card career">
+        <h3><button type="button" id="b5" aria-expanded="true" aria-controls="p5">배워온 과정<svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button></h3>
+        <div class="panel" id="p5" role="region" aria-labelledby="b5">
+          <div class="mini">
+            <article><h4>융복합 무역 과정</h4><p>서울 소재 대학에서 무역을 위한 과정, 필요 서류 이해 및 작성 등을 배웠습니다.</p></article>
+            <article><h4>회계 전산 과정</h4><p>기업에서 요구하는 회계 기준과 회계법 학습 및 실무 실습을 했습니다.</p></article>
+            <article><h4>기업 소재 보안과정</h4><p>리눅스 기반의 보안 실습 및 AI를 활용한 다양한 과제 수행을 했습니다.</p></article>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+<dialog id="social-dialog" aria-labelledby="social-h">
+  <div class="dlg-body">
+    <h2 id="social-h">아르바이트 내역</h2>
+    <ul class="jobs">
+      <li><h3>A 약국</h3><p>조제업무 · 2018.08~2019.10</p></li>
+      <li><h3>B 농산마트</h3><p>농산업무 · 2026.04~2026.08</p></li>
+    </ul>
+    <div class="dlg-actions"><button class="outlined" id="social-close" type="button">닫기</button></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card h3 button');
+  var all=document.getElementById('expand-all');
+  function setOpen(btn,open){
+    btn.setAttribute('aria-expanded',String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden=!open;
+  }
+  function allOpen(){
+    return Array.prototype.every.call(cards,function(b){return b.getAttribute('aria-expanded')==='true'});
+  }
+  function sync(){all.textContent=allOpen()?'모두 접기':'모두 펼치기'}
+  cards.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      setOpen(btn,btn.getAttribute('aria-expanded')!=='true');
+      sync();
+    });
+  });
+  all.addEventListener('click',function(){
+    var open=!allOpen();
+    cards.forEach(function(b){setOpen(b,open)});
+    sync();
+  });
+  sync();
+  var theme=document.getElementById('theme');
+  theme.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')!=='dark';
+    if(dark){document.documentElement.setAttribute('data-theme','dark')}else{document.documentElement.removeAttribute('data-theme')}
+    theme.setAttribute('aria-pressed',String(dark));
+  });
+  var dlg=document.getElementById('social-dialog');
+  document.getElementById('social-open').addEventListener('click',function(){dlg.showModal()});
+  document.getElementById('social-close').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  var links=document.querySelectorAll('.drawer a');
+  links.forEach(function(a){a.addEventListener('click',function(){
+    links.forEach(function(x){x.removeAttribute('aria-current')});
+    a.setAttribute('aria-current','true');
+  })});
+})();
+</script>
+</body>
+</html>
